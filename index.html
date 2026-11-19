@@ -7,13 +7,13 @@
 
   <link rel="stylesheet" href="styles/base.css">
   <link rel="stylesheet" href="styles/header.css">
+  <link rel="stylesheet" href="styles/right-dashboard.css">
 </head>
 <body>
-  <!-- DIVIDE SECTIONS - 3 y-axis, in middle 2 x-axis -->
   <div class="dashboard">
+    <!-- TOP-SECTION DIVISION -->
     <div class="top-section">
       <header class="header">
-
         <div class="brand">
           <div class="logo">
             <span class="logo-placeholder">LOGO</span>
@@ -45,9 +45,96 @@
 
       </header>
     </div>
+
+    <!-- MIDDLE-SECTION DIVISION -->
     <div class="middle-section">
       <div class="middle-left"></div>
-      <div class="middle-right"></div>
+
+
+
+
+
+      <div class="middle-right">
+        <div class="right-dashboard">
+
+          <!-- SENSOR READINGS -->
+          <div class="sensor-readings">
+
+            <!-- TEMPERATURE -->
+            <div class="sensor-card">
+              <div class="sensor-card-label">
+                <img src="icons/tempIcon.svg" class="sensor-icon" alt="">
+                <p>Air Temperature</p>
+              </div>
+
+              <div class="sensor-card-value">
+                <h1>32.3<span>°C</span></h1>
+                <img src="icons/arrowDown.svg" class="sensor-arrow" alt="">
+              </div>
+
+              <div class="sensor-card-chart">
+                <img src="icons/tempChartIcon.svg" alt="">
+              </div>
+            </div>
+
+            <!-- HUMIDITY -->
+            <div class="sensor-card">
+              <div class="sensor-card-label">
+                <img src="icons/humidityIcon.svg" class="sensor-icon" alt="">
+                <p>Relative Humidity</p>
+              </div>
+
+              <div class="sensor-card-value">
+                <h1>55.2<span>%</span></h1>
+                <img src="icons/arrowUp.svg" class="sensor-arrow" alt="">
+              </div>
+
+              <div class="sensor-card-chart">
+                <img src="icons/humidityChartIcon.svg" alt="">
+              </div>
+            </div>
+
+            <!-- WIND VELOCITY -->
+            <div class="sensor-card">
+              <div class="sensor-card-label">
+                <img src="icons/windIcon.svg" class="sensor-icon" alt="">
+                <p>Wind Velocity</p>
+              </div>
+
+              <div class="sensor-card-value">
+                <h1>1.6<span>m/s</span></h1>
+              </div>
+
+              <div class="sensor-card-chart">
+                <img src="icons/windChartIcon.svg" alt="">
+              </div>
+            </div>
+
+            <!-- PROBABILITY OF PRECIPITATION -->
+            <div class="sensor-card">
+              <div class="sensor-card-label">
+                <img src="icons/popIcon.svg" class="sensor-icon" alt="">
+                <p>PoP</p>
+              </div>
+
+              <div class="sensor-card-value">
+                <h1>24<span>%</span></h1>
+                <small>Next 1h</small>
+              </div>
+
+              <div class="sensor-card-chart">
+                <img src="icons/popChartIcon.svg" alt="">
+              </div>
+            </div>
+
+          </div>
+
+          <div class="trends">
+            <div class="trend-metrics"></div>
+            <div class="trend-metrics"></div>
+          </div>
+        </div>
+      </div>
     </div>
     <div class="bottom-section">
       <div class="fan-container"></div>

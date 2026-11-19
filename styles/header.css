@@ -1,6 +1,6 @@
 /* ===== Header ===== */
 .header {
-  flex: 1;                      /* ← ADDED: fill .top-section */
+  flex: 1;
   display: flex;
   align-items: center;
   flex-wrap: wrap;

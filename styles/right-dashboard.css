@@ -1,0 +1,135 @@
+
+/* ==============================
+   SENSOR READINGS CONTAINER
+============================== */
+
+.sensor-readings {
+    flex: 1;
+    min-height: 0;
+
+    display: flex;
+    flex-direction: row;
+
+    /* Space around and between cards */
+    padding: 14px 16px;
+    gap: 14px;
+}
+
+/* ==============================
+   INDIVIDUAL SENSOR CARD
+============================== */
+
+.sensor-card {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+
+    display: grid;
+    grid-template-rows: auto 1fr 35px;
+
+    gap: 8px;
+
+    /* More internal breathing room */
+    padding: 14px;
+
+    background: #ffffff;
+    border: 1px solid #dce5ef;
+    border-radius: 16px;
+
+    box-shadow: 0 3px 10px rgba(20, 50, 80, 0.06);
+}
+
+/* ==============================
+   SENSOR LABEL
+============================== */
+
+.sensor-card-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    min-width: 0;
+}
+
+.sensor-icon {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.sensor-card-label p {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* ==============================
+   SENSOR VALUE
+============================== */
+
+.sensor-card-value {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    min-width: 0;
+}
+
+.sensor-card-value h1 {
+    margin: 0;
+    font-size: clamp(26px, 2.5vw, 36px);
+    font-weight: 700;
+    color: #142d49;
+    white-space: nowrap;
+}
+
+.sensor-card-value h1 span {
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.sensor-arrow {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}
+
+/* ==============================
+   SENSOR CHART
+============================== */
+
+.sensor-card-chart {
+    display: flex;
+    align-items: flex-end;
+
+    min-width: 0;
+    overflow: hidden;
+}
+
+.sensor-card-chart img {
+    display: block;
+    width: 100%;
+    height: 32px;
+    object-fit: fill;
+}
+
+
+/* ==============================
+   TRENDS
+============================== */
+
+.trends {
+    flex: 1;
+    min-height: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.trend-metrics {
+    flex: 1;
+    border: 1px solid black;
+}
