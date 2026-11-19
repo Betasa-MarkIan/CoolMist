@@ -1,34 +1,6 @@
-/* ===== Base (page background, reset, page width) ===== */
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
-  background: #eef2f8;
-  color: #0f1f3d;
-  min-height: 100vh;
-}
-
-.dashboard {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  padding: 20px;
-  max-width: 1400px;
-  margin: 0 auto;
-}
-
-@media (max-width: 640px) {
-  .dashboard {
-    padding: 12px;
-  }
-}
-
 /* ===== Header ===== */
 .header {
+  flex: 1;                      /* ← ADDED: fill .top-section */
   display: flex;
   align-items: center;
   flex-wrap: wrap;

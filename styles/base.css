@@ -1,0 +1,98 @@
+/* ===== Base (page background, reset, page width) ===== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: #eef2f8;
+  color: #0f1f3d;
+  min-height: 100vh;
+}
+
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100%;
+  gap: 10px;
+}
+
+@media (max-width: 640px) {
+  .dashboard {
+    padding: 12px;
+  }
+}
+
+/* Parent divs */
+.top-section {
+  flex: 1;
+}
+
+.middle-section {
+  flex: 4;
+  border: 1px solid black;
+
+  display: flex;
+  flex-direction: row;
+}
+
+.bottom-section {
+  flex: 1;
+  border: 1px solid black;
+
+  display: flex;
+  flex-direction: row;
+}
+
+/* top-section divs */
+.logo-container {
+  flex: 1;
+  border: 1px solid black;
+}
+.title-container {
+  flex: 2;
+  border: 1px solid black;
+}
+.status-container {
+  flex: 4;
+  border: 1px solid black;
+}
+.clock-container {
+  flex: 1;
+  border: 1px solid black;
+}
+
+/* middle-section divs */
+.middle-left {
+  flex: 2;
+  border: 1px solid black;
+}
+.middle-right {
+  flex: 2;
+  border: 1px solid black;
+}
+
+/* bottom-section divs */
+.fan-container {
+  flex: 1;
+  border: 1px solid black;
+}
+.battery-container {
+  flex: 1;
+  border: 1px solid black;
+}
+.water-container {
+  flex: 1;
+  border: 1px solid black;
+}
+.controller-container {
+  flex: 1;
+  border: 1px solid black;
+}
+
+
+
+
