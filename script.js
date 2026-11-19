@@ -1,4 +1,3 @@
-// Header logic: status pill, Wi-Fi icon, clock.
 
 const STATUS_LABELS = {
   active: "System Active",
@@ -24,7 +23,7 @@ function setWifi(connected) {
   wifiIcon.title = connected ? "Wi-Fi connected" : "Connection Lost";
 }
 
-// Uses the viewer's device time (the ESP32 has no internet clock).
+// Uses the viewer's device time.
 function updateClock() {
   const now = new Date();
   clockTime.textContent = now.toLocaleTimeString("en-GB", {
@@ -41,7 +40,7 @@ function updateClock() {
   });
 }
 
-// Start
+
 setStatus(mockHeader.status);
 setWifi(mockHeader.wifiConnected);
 updateClock();

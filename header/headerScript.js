@@ -1,5 +1,3 @@
-// Header: status pill, Wi-Fi icon, clock. Reads the fake data from mockdata/mockHeader.js.
-
 const STATUS_LABELS = {
   active: "System Active",
   standby: "System Standby",
@@ -30,7 +28,7 @@ function setWifi(connected) {
   }
 }
 
-// Uses the viewer's device time (the ESP32 has no internet clock).
+
 function updateClock() {
   const now = new Date();
   clockTime.textContent = now.toLocaleTimeString("en-GB", {
@@ -47,7 +45,7 @@ function updateClock() {
   });
 }
 
-// Start
+
 setStatus(mockHeader.status);
 setWifi(mockHeader.wifiConnected);
 updateClock();
