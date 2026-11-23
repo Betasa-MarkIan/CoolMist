@@ -1,0 +1,84 @@
+.trend-card {
+  --trend-color: #0ea5e9;
+
+  flex: 1;
+  min-height: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  padding: 14px 18px 10px;
+
+  background: #ffffff;
+  border: 1px solid #dce5ef;
+  border-radius: 16px;
+
+  box-shadow: 0 3px 10px rgba(20, 50, 80, 0.06);
+}
+
+.trend-temp {
+  --trend-color: #0ea5e9;
+}
+
+.trend-hum {
+  --trend-color: #22c55e;
+}
+
+.trend-header {
+  flex: 0 0 auto;
+
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+}
+
+.trend-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.trend-title h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #142d49;
+}
+
+.trend-legend {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+
+  font-size: 11.5px;
+  color: #5d7896;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--trend-color);
+}
+
+.legend-dash {
+  width: 16px;
+  border-top: 1.5px dashed #7a8ea8;
+}
+
+.trend-chart {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}

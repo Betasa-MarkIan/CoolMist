@@ -6,18 +6,21 @@
   <title>CoolMist</title>
 
   <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/layout.css">
   <link rel="stylesheet" href="styles/header.css">
-  <link rel="stylesheet" href="styles/right-dashboard.css">
+  <link rel="stylesheet" href="styles/metric-cards.css">
+  <link rel="stylesheet" href="styles/sensor-cards.css">
+  <link rel="stylesheet" href="styles/trend-charts.css">
+  <link rel="stylesheet" href="styles/footer.css">
 </head>
 <body>
   <div class="dashboard">
-    <!-- TOP-SECTION DIVISION -->
+
     <div class="top-section">
       <header class="header">
         <div class="brand">
           <div class="logo">
             <span class="logo-placeholder">LOGO</span>
-            
             <img class="logo-img" src="icons/logo.png" alt="CoolMist logo" onerror="this.style.display='none'">
           </div>
           <div class="brand-text">
@@ -34,7 +37,6 @@
         </div>
 
         <div class="header-right">
-          <!-- Lucide icons (copied to the icons/ folder, work offline) -->
           <img id="wifi-icon" class="wifi-icon" src="icons/wifi.svg" alt="Wi-Fi connected" title="Wi-Fi connected">
           <span class="divider"></span>
           <div class="clock">
@@ -46,109 +48,271 @@
       </header>
     </div>
 
-    <!-- MIDDLE-SECTION DIVISION -->
     <div class="middle-section">
-      <div class="middle-left"></div>
 
+      <div class="middle-left">
 
+        <div class="metric-card card-cooling">
+          <div class="metric-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <defs>
+                <g id="snow-arm">
+                  <line x1="12" y1="12" x2="12" y2="2.5"></line>
+                  <polyline points="9.7 4.8 12 7.2 14.3 4.8"></polyline>
+                </g>
+              </defs>
+              <use href="#snow-arm"></use>
+              <use href="#snow-arm" transform="rotate(60 12 12)"></use>
+              <use href="#snow-arm" transform="rotate(120 12 12)"></use>
+              <use href="#snow-arm" transform="rotate(180 12 12)"></use>
+              <use href="#snow-arm" transform="rotate(240 12 12)"></use>
+              <use href="#snow-arm" transform="rotate(300 12 12)"></use>
+            </svg>
+          </div>
+          <div class="metric-body">
+            <p class="metric-label">Cooling Rate</p>
+            <h2 class="metric-value"><span id="cooling-value">--</span><small>°C/min</small></h2>
+            <span class="metric-badge">
+              <span class="badge-icon" id="cooling-badge-icon">▼</span>
+              <span id="cooling-badge-text">--</span>
+            </span>
+          </div>
+        </div>
 
+        <div class="metric-card card-rh">
+          <div class="metric-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2.5c3.6 4.6 6.2 7.6 6.2 11.2a6.2 6.2 0 0 1-12.4 0C5.8 10.1 8.4 7.1 12 2.5z"></path>
+            </svg>
+          </div>
+          <div class="metric-body">
+            <p class="metric-label">RH Accumulation</p>
+            <h2 class="metric-value"><span id="rh-value">--</span><small>%RH/min</small></h2>
+            <span class="metric-badge" id="rh-badge">
+              <span class="badge-icon badge-dot"></span>
+              <span id="rh-badge-text">--</span>
+            </span>
+          </div>
+        </div>
 
+        <div class="metric-card card-duty">
+          <div class="metric-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <ellipse cx="12" cy="6.4" rx="2.8" ry="4.4" transform="rotate(45 12 12)"></ellipse>
+              <ellipse cx="12" cy="6.4" rx="2.8" ry="4.4" transform="rotate(135 12 12)"></ellipse>
+              <ellipse cx="12" cy="6.4" rx="2.8" ry="4.4" transform="rotate(225 12 12)"></ellipse>
+              <ellipse cx="12" cy="6.4" rx="2.8" ry="4.4" transform="rotate(315 12 12)"></ellipse>
+              <circle cx="12" cy="12" r="1.7" fill="#fff8e6"></circle>
+            </svg>
+          </div>
+          <div class="metric-body">
+            <p class="metric-label">Duty Cycle</p>
+            <div class="duty-row">
+              <div class="duty-part">
+                <strong id="duty-on">--</strong>
+                <span>min ON</span>
+              </div>
+              <span class="duty-divider"></span>
+              <div class="duty-part">
+                <strong id="duty-off">--</strong>
+                <span>min OFF</span>
+              </div>
+            </div>
+            <span class="metric-badge">
+              <span class="badge-icon">▶</span>
+              <span id="duty-badge-text">--</span>
+            </span>
+          </div>
+        </div>
+
+      </div>
 
       <div class="middle-right">
         <div class="right-dashboard">
 
-          <!-- SENSOR READINGS -->
           <div class="sensor-readings">
 
-            <!-- TEMPERATURE -->
             <div class="sensor-card">
               <div class="sensor-card-label">
                 <img src="icons/tempIcon.svg" class="sensor-icon" alt="">
                 <p>Air Temperature</p>
               </div>
-
               <div class="sensor-card-value">
-                <h1>32.3<span>°C</span></h1>
-                <img src="icons/arrowDown.svg" class="sensor-arrow" alt="">
+                <h1><span id="temp-value">--</span><span class="unit">°C</span></h1>
+                <img id="temp-arrow" src="icons/arrowDown.svg" class="sensor-arrow" alt="">
               </div>
-
               <div class="sensor-card-chart">
-                <img src="icons/tempChartIcon.svg" alt="">
+                <canvas id="temp-spark"></canvas>
               </div>
             </div>
 
-            <!-- HUMIDITY -->
             <div class="sensor-card">
               <div class="sensor-card-label">
                 <img src="icons/humidityIcon.svg" class="sensor-icon" alt="">
                 <p>Relative Humidity</p>
               </div>
-
               <div class="sensor-card-value">
-                <h1>55.2<span>%</span></h1>
-                <img src="icons/arrowUp.svg" class="sensor-arrow" alt="">
+                <h1><span id="hum-value">--</span><span class="unit">%</span></h1>
+                <img id="hum-arrow" src="icons/arrowUp.svg" class="sensor-arrow" alt="">
               </div>
-
               <div class="sensor-card-chart">
-                <img src="icons/humidityChartIcon.svg" alt="">
+                <canvas id="hum-spark"></canvas>
               </div>
             </div>
 
-            <!-- WIND VELOCITY -->
             <div class="sensor-card">
               <div class="sensor-card-label">
                 <img src="icons/windIcon.svg" class="sensor-icon" alt="">
                 <p>Wind Velocity</p>
               </div>
-
               <div class="sensor-card-value">
-                <h1>1.6<span>m/s</span></h1>
+                <h1><span id="wind-value">--</span><span class="unit">m/s</span></h1>
               </div>
-
               <div class="sensor-card-chart">
-                <img src="icons/windChartIcon.svg" alt="">
+                <canvas id="wind-spark"></canvas>
               </div>
             </div>
 
-            <!-- PROBABILITY OF PRECIPITATION -->
             <div class="sensor-card">
               <div class="sensor-card-label">
                 <img src="icons/popIcon.svg" class="sensor-icon" alt="">
                 <p>PoP</p>
               </div>
-
               <div class="sensor-card-value">
-                <h1>24<span>%</span></h1>
+                <h1><span id="pop-value">--</span><span class="unit">%</span></h1>
                 <small>Next 1h</small>
               </div>
-
               <div class="sensor-card-chart">
-                <img src="icons/popChartIcon.svg" alt="">
+                <canvas id="pop-spark"></canvas>
               </div>
             </div>
 
           </div>
 
           <div class="trends">
-            <div class="trend-metrics"></div>
-            <div class="trend-metrics"></div>
+
+            <div class="trend-card trend-temp">
+              <div class="trend-header">
+                <div class="trend-title">
+                  <img src="icons/tempIcon.svg" class="sensor-icon" alt="">
+                  <h2>Temperature Trend</h2>
+                </div>
+                <div class="trend-legend">
+                  <span class="legend-item">
+                    <span class="legend-dot"></span>
+                    <span id="temp-legend-current">Current: --</span>
+                  </span>
+                  <span class="legend-item">
+                    <span class="legend-dash"></span>
+                    <span id="temp-legend-limit">Target: --</span>
+                  </span>
+                </div>
+              </div>
+              <div class="trend-chart">
+                <canvas id="temp-trend"></canvas>
+              </div>
+            </div>
+
+            <div class="trend-card trend-hum">
+              <div class="trend-header">
+                <div class="trend-title">
+                  <img src="icons/humidityIcon.svg" class="sensor-icon" alt="">
+                  <h2>Humidity Trend</h2>
+                </div>
+                <div class="trend-legend">
+                  <span class="legend-item">
+                    <span class="legend-dot"></span>
+                    <span id="hum-legend-current">Current: --</span>
+                  </span>
+                  <span class="legend-item">
+                    <span class="legend-dash"></span>
+                    <span id="hum-legend-limit">Limit: --</span>
+                  </span>
+                </div>
+              </div>
+              <div class="trend-chart">
+                <canvas id="hum-trend"></canvas>
+              </div>
+            </div>
+
           </div>
         </div>
       </div>
     </div>
+
     <div class="bottom-section">
-      <div class="fan-container"></div>
-      <div class="battery-container"></div>
-      <div class="water-container"></div>
-      <div class="controller-container"></div>
+
+      <div class="fan-container">
+        <svg class="footer-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <ellipse cx="12" cy="6.4" rx="2.8" ry="4.4" transform="rotate(45 12 12)"></ellipse>
+          <ellipse cx="12" cy="6.4" rx="2.8" ry="4.4" transform="rotate(135 12 12)"></ellipse>
+          <ellipse cx="12" cy="6.4" rx="2.8" ry="4.4" transform="rotate(225 12 12)"></ellipse>
+          <ellipse cx="12" cy="6.4" rx="2.8" ry="4.4" transform="rotate(315 12 12)"></ellipse>
+          <circle cx="12" cy="12" r="1.7" fill="#ffffff"></circle>
+        </svg>
+        <div class="footer-text">
+          <span class="footer-label">Fan Intensity</span>
+          <strong id="fan-pwm">--</strong>
+        </div>
+        <div class="fan-bars" id="fan-bars">
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+
+      <div class="battery-container">
+        <div class="battery-icon">
+          <div class="battery-body" id="battery-cells">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <span class="battery-tip"></span>
+        </div>
+        <div class="footer-text footer-inline">
+          <strong id="battery-percent">--</strong>
+          <span class="footer-label">Battery</span>
+        </div>
+      </div>
+
+      <div class="water-container water-low" id="water-box">
+        <svg class="footer-icon water-drop" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2.5c3.6 4.6 6.2 7.6 6.2 11.2a6.2 6.2 0 0 1-12.4 0C5.8 10.1 8.4 7.1 12 2.5z"></path>
+        </svg>
+        <div class="water-info">
+          <span class="footer-label">Water Level</span>
+          <div class="water-track">
+            <div class="water-fill" id="water-fill"></div>
+          </div>
+        </div>
+        <span class="water-status" id="water-status">--</span>
+      </div>
+
+      <div class="controller-container">
+        <svg class="footer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="5" y="5" width="14" height="14" rx="2"></rect>
+          <rect x="9" y="9" width="6" height="6" rx="1"></rect>
+          <path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"></path>
+        </svg>
+        <div class="footer-text">
+          <span class="footer-label">Controller</span>
+          <strong id="controller-name">--</strong>
+        </div>
+      </div>
+
     </div>
 
   </div>
 
-  
+  <script src="lib/chart.umd.min.js"></script>
   <script src="mockdata/mockHeader.js"></script>
-  <script src="header/headerScript.js"></script>
+  <script src="mockdata/mockMetric.js"></script>
+  <script src="mockdata/mockSensor.js"></script>
+  <script src="mockdata/mockTrend.js"></script>
+  <script src="mockdata/mockFooter.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
-
-

@@ -1,0 +1,186 @@
+.bottom-section {
+  flex: 0 0 auto;
+
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+
+  padding: 10px 8px;
+
+  background: linear-gradient(90deg, #ffffff 0%, #eef5fd 100%);
+  border: 1px solid #dde6f3;
+  border-radius: 24px;
+  box-shadow: 0 6px 20px rgba(30, 64, 120, 0.08);
+}
+
+.fan-container,
+.battery-container,
+.water-container,
+.controller-container {
+  flex: 1;
+  min-width: 0;
+
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+
+  padding: 10px 20px;
+}
+
+.battery-container,
+.water-container,
+.controller-container {
+  border-left: 2px solid #b8c6d8;
+}
+
+.footer-icon {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  color: #1e90c9;
+}
+
+.footer-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.footer-inline {
+  flex-direction: row;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.footer-label {
+  font-size: 14px;
+  color: #53708f;
+  white-space: nowrap;
+}
+
+.footer-text strong {
+  font-size: 18px;
+  font-weight: 800;
+  color: #0f1f3d;
+  white-space: nowrap;
+}
+
+.fan-bars {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.fan-bars span {
+  width: 7px;
+  border-radius: 2px;
+  background: #cfe0ee;
+}
+
+.fan-bars span:nth-child(1) { height: 12px; }
+.fan-bars span:nth-child(2) { height: 20px; }
+.fan-bars span:nth-child(3) { height: 28px; }
+.fan-bars span:nth-child(4) { height: 36px; }
+
+.fan-bars span.on {
+  background: #1e90c9;
+}
+
+.battery-icon {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.battery-body {
+  display: flex;
+  flex-direction: row;
+  gap: 3px;
+
+  width: 50px;
+  height: 26px;
+  padding: 3px;
+
+  border: 2px solid #8aa0b8;
+  border-radius: 5px;
+}
+
+.battery-body span {
+  flex: 1;
+  border-radius: 2px;
+  background: #dbe5ef;
+}
+
+.battery-high span.on {
+  background: #22c55e;
+}
+
+.battery-mid span.on {
+  background: #eab308;
+}
+
+.battery-low span.on {
+  background: #ef4444;
+}
+
+.battery-tip {
+  width: 4px;
+  height: 10px;
+  border-radius: 0 2px 2px 0;
+  background: #8aa0b8;
+}
+
+.water-container {
+  --water-color: #ef4444;
+}
+
+.water-low {
+  --water-color: #ef4444;
+}
+
+.water-ok {
+  --water-color: #22c55e;
+}
+
+.water-drop {
+  color: var(--water-color);
+}
+
+.water-info {
+  flex: 1;
+  min-width: 80px;
+  max-width: 190px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.water-track {
+  height: 8px;
+  border-radius: 999px;
+  background: #dfe7f0;
+  overflow: hidden;
+}
+
+.water-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--water-color);
+}
+
+.water-status {
+  padding: 8px 22px;
+
+  background: var(--water-color);
+  border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+
+  font-size: 16px;
+  font-weight: 800;
+  color: #ffffff;
+}

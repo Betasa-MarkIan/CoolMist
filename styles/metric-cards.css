@@ -1,0 +1,161 @@
+.metric-card {
+  --card-border: #27a2db;
+  --card-accent: #1e90c9;
+  --card-bg-from: #eaf6fd;
+  --card-bg-to: #cfeafb;
+
+  flex: 1;
+  min-height: 0;
+
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 22px;
+
+  padding: 16px 24px;
+
+  background: linear-gradient(135deg, var(--card-bg-from) 0%, var(--card-bg-to) 100%);
+  border: 2px solid var(--card-border);
+  border-radius: 22px;
+
+  box-shadow: 0 4px 14px rgba(20, 50, 80, 0.08);
+}
+
+.card-cooling {
+  --card-border: #27a2db;
+  --card-accent: #1e90c9;
+  --card-bg-from: #eaf6fd;
+  --card-bg-to: #cfeafb;
+}
+
+.card-rh {
+  --card-border: #34b86a;
+  --card-accent: #1fa456;
+  --card-bg-from: #ecfaf1;
+  --card-bg-to: #d1f1dd;
+}
+
+.card-duty {
+  --card-border: #f0a920;
+  --card-accent: #e0930a;
+  --card-bg-from: #fff9e8;
+  --card-bg-to: #ffe9b5;
+}
+
+.metric-icon {
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: clamp(64px, 6vw, 92px);
+  aspect-ratio: 1 / 1;
+
+  border: 6px solid var(--card-accent);
+  border-radius: 50%;
+  color: var(--card-accent);
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.metric-icon svg {
+  width: 52%;
+  height: 52%;
+}
+
+.metric-body {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.metric-label {
+  font-size: clamp(15px, 1.3vw, 19px);
+  font-weight: 700;
+  color: #142d49;
+}
+
+.metric-value {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+
+  font-size: clamp(36px, 3.8vw, 56px);
+  font-weight: 800;
+  line-height: 1;
+  color: #0f1f3d;
+  white-space: nowrap;
+}
+
+.metric-value small {
+  font-size: 16px;
+  font-weight: 500;
+  color: #2c3e57;
+}
+
+.metric-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 5px 14px;
+
+  background: var(--card-accent);
+  border-radius: 999px;
+
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.badge-icon {
+  font-size: 9px;
+}
+
+.metric-badge.badge-warning {
+  background: #ef4444;
+}
+
+.badge-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.duty-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 18px;
+}
+
+.duty-part {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.duty-part strong {
+  font-size: clamp(36px, 3.8vw, 56px);
+  font-weight: 800;
+  line-height: 1;
+  color: #0f1f3d;
+}
+
+.duty-part span {
+  font-size: 16px;
+  font-weight: 500;
+  color: #2c3e57;
+}
+
+.duty-divider {
+  align-self: stretch;
+  width: 2px;
+  background: #0f1f3d;
+}

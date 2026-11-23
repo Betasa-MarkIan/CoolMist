@@ -1,0 +1,84 @@
+.sensor-card {
+  flex: 1;
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  padding: 14px;
+
+  background: #ffffff;
+  border: 1px solid #dce5ef;
+  border-radius: 16px;
+
+  box-shadow: 0 3px 10px rgba(20, 50, 80, 0.06);
+}
+
+.sensor-card-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  min-width: 0;
+}
+
+.sensor-icon {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.sensor-card-label p {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.sensor-card-value {
+  flex: 1;
+
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  min-width: 0;
+}
+
+.sensor-card-value h1 {
+  margin: 0;
+  font-size: clamp(26px, 2.5vw, 36px);
+  font-weight: 700;
+  color: #142d49;
+  white-space: nowrap;
+}
+
+.sensor-card-value h1 .unit {
+  margin-left: 2px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.sensor-card-value small {
+  align-self: flex-end;
+  margin-bottom: 6px;
+  font-size: 11.5px;
+  color: #5d7896;
+}
+
+.sensor-arrow {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+.sensor-card-chart {
+  position: relative;
+  flex: 0 0 38px;
+  height: 38px;
+
+  min-width: 0;
+  overflow: hidden;
+}
